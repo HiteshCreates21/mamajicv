@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himanshu - Professional Portfolio</title>
+    <!-- Importing Google Fonts for a clean, professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #0f172a; /* Dark Navy */
+            --accent-color: #3b82f6;  /* Bright Blue */
+            --text-color: #334155;    /* Slate Grey */
+            --bg-color: #f8fafc;      /* Off-white */
+            --card-bg: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND ANIMATION CANVAS --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 80px 10%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0; /* Hidden initially for scroll animation */
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 100px; /* Offset for nav */
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .hero-btn {
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .hero-btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* IMAGE STYLING WITH LABEL */
+        .profile-img-container {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 0 0 10px rgba(59, 130, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            /* Default to a placeholder if src is broken or not replaced yet */
+            background-color: #ddd; 
+        }
+
+        /* Label overlay to help user identify where to change photo */
+        .img-label-hint {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            text-align: center;
+            font-size: 0.8rem;
+            padding: 5px 0;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .profile-img-container:hover .img-label-hint {
+            opacity: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- ABOUT & STRENGTHS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .strength-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .strength-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .strength-list li i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        /* --- EXPERIENCE & EDUCATION TIMELINE --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #cbd5e1;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            border: 4px solid var(--accent-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item.right::after { left: -10px; }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* --- SKILLS --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- PERSONAL INFO & CONTACT --- */
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info-box i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .info-box h3 {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 10%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ref-section {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        
+        .ref-item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media screen and (max-width: 768px) {
+            #home { flex-direction: column-reverse; text-align: center; padding-top: 120px; }
+            .hero-content p { margin: 0 auto 30px; }
+            .about-grid { grid-template-columns: 1fr; }
+            
+            /* Mobile Nav */
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                top: 60px;
+                background: var(--primary-color);
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+            }
+            .nav-links.active { transform: translateY(0); }
+            .menu-toggle { display: block; }
+
+            /* Timeline Mobile Fix */
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 21px; }
+            .timeline-item.left, .timeline-item.right { left: 0; text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background 2D Animation Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">HIMANSHU</div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#personal">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content">
+            <h2>Hello, I am</h2>
+            <h1>Himanshu</h1>
+            <h2>Sales Executive & Finance Professional</h2>
+            <p>Hard-working, optimistic, and friendly attitude. Looking forward to a job with high-level responsibilities where my knowledge can be utilized to contribute to the growth of the business enterprise.</p>
+            <a href="#contact" class="hero-btn">Contact Me</a>
+        </div>
+        <div class="hero-image">
+            <div class="profile-img-container">
+                <!-- 
+                   === IMPORTANT ===
+                   Replace the 'src' link below with the path to your actual photo.
+                   Example: src="images/my-photo.jpg"
+                   Ensure your photo file is in the same folder as this HTML file.
+                -->
+                <img src="https://picsum.photos/seed/himanshu/300/300" alt="Himanshu Profile Photo">
+                <div class="img-label-hint">Replace with your photo</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="card">
+                <h3><i class="fas fa-bullseye"></i> Objective</h3>
+                <p style="margin-top:15px; font-style: italic;">
+                    "Looking forward to get a job with high level of responsibilities, so that my knowledge can be utilized. I hope to contribute to growth in all functions of the business enterprise, where I work."
+                </p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-dumbbell"></i> Strengths & Personality</h3>
+                <ul class="strength-list">
+                    <li><i class="fas fa-check-circle"></i> Hard working, optimistic and friendly attitude.</li>
+                    <li><i class="fas fa-check-circle"></i> Honesty is the Best Policy.</li>
+                    <li><i class="fas fa-check-circle"></i> Capable of working independently.</li>
+                    <li><i class="fas fa-check-circle"></i> Highly committed and sincere.</li>
+                    <li><i class="fas fa-check-circle"></i> Capable to taking any challenge and pressure.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <span class="timeline-date">Current</span>
+                    <h3>Sales Executive</h3>
+                    <h4>Bajaj Finance, Chirawa</h4>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <span class="timeline-date">Jun 2019 – Apr 2024</span>
+                    <h3>Sales Executive</h3>
+                    <h4>Arena Motors Pvt. Ltd, Chirawa</h4>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <span class="timeline-date">Nov 2015 – May 2019</span>
+                    <h3>Sales Executive</h3>
+                    <h4>Ajay Motors (Hero Motors), Jhunjhunu</h4>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <span class="timeline-date">5 Months</span>
+                    <h3>Sales Executive</h3>
+                    <h4>OM Toyota, Jhunjhunu</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <h2 class="section-title">Academic Qualification</h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <span class="timeline-date">2013</span>
+                    <h3>B.Com Graduation</h3>
+                    <p>University Of Rajasthan</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <span class="timeline-date">2009</span>
+                    <h3>12th Standard</h3>
+                    <p>BSER, Ajmer</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <span class="timeline-date">2007</span>
+                    <h3>10th Standard</h3>
+                    <p>BSER, Ajmer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Computer Awareness</h2>
+        <div class="skills-container">
+            <div class="skill-tag"><i class="fab fa-ms-windows"></i> MS-DOS</div>
+            <div class="skill-tag"><i class="fas fa-file-word"></i> MS Word</div>
+            <div class="skill-tag"><i class="fas fa-file-excel"></i> MS Excel</div>
+            <div class="skill-tag"><i class="fas fa-globe"></i> Internet</div>
+            <div class="skill-tag"><i class="fas fa-university"></i> Bank Software (VPN)</div>
+            <div class="skill-tag"><i class="fas fa-sign-in-alt"></i> Banking Portal</div>
+        </div>
+    </section>
+
+    <!-- Personal Info / Contact -->
+    <section id="personal">
+        <h2 class="section-title">Personal Details</h2>
+        <div class="personal-grid">
+            <div class="info-box">
+                <i class="fas fa-user"></i>
+                <h3>Father's Name</h3>
+                <p>Sh. Shriram Verma</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>Date of Birth</h3>
+                <p>25th Aug 1991</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-ring"></i>
+                <h3>Marital Status</h3>
+                <p>Married</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-language"></i>
+                <h3>Languages</h3>
+                <p>Hindi, English</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Address</h3>
+                <p>Village Post Bakhtawarpura, Tehshil Chirawa, Jhunjhunu, Rajasthan (333023)</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>himanshukumar33255@gmail.com</p>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Contact</h3>
+                <p>+91 9983294288</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / References -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>References</h3>
+            <br>
+            <div class="ref-section">
+                <div class="ref-item">
+                    <strong>Mr. Imran Hussain</strong><br>
+                    Contact: 7230003523
+                </div>
+                <div class="ref-item">
+                    <strong>Mr. Sandeep Kumar</strong><br>
+                    Contact: 8696969607
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                <strong>Declaration:</strong> I hereby declare that the mentioned information is true to the best of my knowledge and believes.
+            </p>
+            <p style="margin-top: 20px;">&copy; 2024 Himanshu. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // --- 1. Mobile Menu Toggle ---
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // --- 2. Scroll Animation Observer ---
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- 3. Canvas Background Animation (Connecting Nodes) ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        
+        // Resize canvas to full window
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Particle Class
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1; // Velocity X
+                this.vy = (Math.random() - 0.5) * 1; // Velocity Y
+                this.size = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(59, 130, 246, 0.3)'; // Blueish dots
+                ctx.fill();
+            }
+        }
+
+        // Create particles
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(window.innerWidth / 10, 100); // Responsive count
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        // Animation Loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Update and draw particles
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            // Draw lines between close particles
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(59, 130, 246, ${0.15 - distance/120})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
